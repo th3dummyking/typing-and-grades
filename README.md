@@ -1,7 +1,10 @@
 # Does Typing Speed Predict Coding Grades?
 
 An analysis of keystroke logs from an introductory programming (CS1) course.
-Final Individual Project for *Research Through Data Visualisation* (Faculty of Data Science and AI, NEU).
+Final Individual Project for *Research Through Data Visualisation* (Faculty of Data Science and AI, National Economics University).
+
+**Author:** Bế Thành Đạt, class AI66B, student ID 11247272
+**Instructor:** Ngô Thái Hà
 
 ---
 
@@ -56,9 +59,9 @@ pip install numpy pandas scipy scikit-learn matplotlib jupyter
 
 ### Run it
 
-1. **Get the data.** Put these two files in a folder called `data/`:
-   - `students.csv` (grades, major, ACT)
-   - `keystrokes.csv` (raw keystroke log, about 190 MB, 2 million rows)
+1. **Get the data.** Put these two files in a folder called `data/` (both come from the public dataset in [Section 9](#9-data-source-and-credits)):
+   - `students.csv` (grades, major, ACT; included in this submission)
+   - `keystrokes.csv` (raw keystroke log, about 190 MB, 2 million rows; too large to include, download it from the dataset page)
 2. **Run `01_clean_data.ipynb`** from top to bottom (about 1 minute).
    It creates `data/cleaned_data.csv` and `data/cleaning_report.json`.
 3. **Run `analysis.ipynb`** from top to bottom (a few minutes; the bootstrap and permutation tests take the longest).
@@ -95,6 +98,16 @@ jupyter nbconvert --to notebook --execute --inplace analysis.ipynb
 │   └── results.json           every number quoted in the paper
 └── figures/                   made by step 2: fig1 to fig5, each as .pdf and .png
 ```
+
+> **Why the big files are not in the repository.** `keystrokes.csv` (about 190 MB) and the generated `cleaned_data.csv` (about 155 MB)
+> are larger than GitHub's 100 MB file limit, so they are not published. Download `keystrokes.csv` from the dataset page
+> (see [Section 9](#9-data-source-and-credits)) and let `01_clean_data.ipynb` regenerate `cleaned_data.csv`.
+> If you fork this repository, add these lines to `.gitignore` so they are never committed by accident:
+>
+> ```
+> data/keystrokes.csv
+> data/cleaned_data.csv
+> ```
 
 ```
 keystrokes.csv ──► 01_clean_data.ipynb ──► cleaned_data.csv ─┐
@@ -184,7 +197,17 @@ Result: about 2.06 million events, 14 columns, one meaning per column.
 
 ## 9. Data source and credits
 
-- **Data:** [add the dataset name, authors, year and link/DOI here]
-- **Course:** Research Through Data Visualisation, Faculty of Data Science and AI, National Economics University
-- **Author:** [your name and student ID]
-- **AI assistance:** [state which parts of the code, figures and text were produced with AI help and which you wrote or checked yourself, as the course requires]
+**Dataset.** Edwards, J. *2021 CS1 Keystroke Data*. Harvard Dataverse. https://doi.org/10.7910/DVN/BVOF7S
+Keystroke logs, grades and demographics of 44 CS1 students at Utah State University, recorded in the ProgSnap2 format.
+The data is deidentified and released as open data; the dataset authors ask users not to attempt to re-identify students.
+
+**Paper describing the dataset.** J. Edwards, K. Hart and R. Shrestha, "Review of CSEDM Data and Introduction of Two Public CS1 Keystroke Datasets,"
+*Journal of Educational Data Mining*, vol. 15, no. 1, pp. 1-31, 2023. https://doi.org/10.5281/zenodo.7646659
+
+**Course.** Research Through Data Visualisation, Faculty of Data Science and Artificial Intelligence, College of Technology, National Economics University. Instructor: Ngô Thái Hà.
+
+**Author.** Bế Thành Đạt (AI66B, 11247272)
+
+**AI assistance.** The research question, the ideas, the study design, the interpretation of the results and this README are my own work.
+I used an AI assistant (Claude) only for quick checking and fact-checking of my code, and for filtering through the raw keystroke data
+to produce the cleaned dataset (`01_clean_data.ipynb`).
